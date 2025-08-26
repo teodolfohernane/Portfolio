@@ -1,0 +1,127 @@
+<svg width="400" height="250" viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f172a;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#1e293b;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0f172a;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="personGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#22d3ee;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#06b6d4;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="sensorGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f59e0b;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#d97706;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="alertGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ef4444;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#dc2626;stop-opacity:1" />
+    </linearGradient>
+    
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge> 
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="400" height="250" fill="url(#bgGradient)"/>
+  
+  <!-- Circuit pattern background -->
+  <g opacity="0.1">
+    <path d="M50 50 L150 50 L150 70 L50 70 Z" fill="#22d3ee"/>
+    <path d="M250 50 L350 50 L350 70 L250 70 Z" fill="#22d3ee"/>
+    <path d="M50 180 L150 180 L150 200 L50 200 Z" fill="#22d3ee"/>
+    <path d="M250 180 L350 180 L350 200 L250 200 Z" fill="#22d3ee"/>
+    <circle cx="100" cy="60" r="3" fill="#22d3ee"/>
+    <circle cx="300" cy="60" r="3" fill="#22d3ee"/>
+    <circle cx="100" cy="190" r="3" fill="#22d3ee"/>
+    <circle cx="300" cy="190" r="3" fill="#22d3ee"/>
+  </g>
+  
+  <!-- Main person icon (elderly) -->
+  <g transform="translate(200, 125)">
+    <!-- Head -->
+    <circle cx="0" cy="-40" r="25" fill="url(#personGradient)" filter="url(#glow)"/>
+    
+    <!-- Body -->
+    <rect x="-15" y="-15" width="30" height="40" rx="5" fill="url(#personGradient)" opacity="0.8"/>
+    
+    <!-- Arms -->
+    <rect x="-25" y="-10" width="10" height="25" rx="5" fill="url(#personGradient)" opacity="0.8"/>
+    <rect x="15" y="-10" width="10" height="25" rx="5" fill="url(#personGradient)" opacity="0.8"/>
+    
+    <!-- Legs -->
+    <rect x="-12" y="25" width="8" height="20" rx="4" fill="url(#personGradient)" opacity="0.8"/>
+    <rect x="4" y="25" width="8" height="20" rx="4" fill="url(#personGradient)" opacity="0.8"/>
+    
+    <!-- Walking stick -->
+    <rect x="-35" y="15" width="4" height="25" rx="2" fill="#f59e0b" opacity="0.7"/>
+  </g>
+  
+  <!-- Sensor nodes around the person -->
+  <g>
+    <!-- Top sensor -->
+    <circle cx="200" cy="60" r="8" fill="url(#sensorGradient)" filter="url(#glow)">
+      <animate attributeName="opacity" values="1;0.5;1" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="200" cy="60" r="4" fill="#ffffff"/>
+    
+    <!-- Left sensor -->
+    <circle cx="150" cy="125" r="8" fill="url(#sensorGradient)" filter="url(#glow)">
+      <animate attributeName="opacity" values="1;0.5;1" dur="2s" repeatCount="indefinite" begin="0.5s"/>
+    </circle>
+    <circle cx="150" cy="125" r="4" fill="#ffffff"/>
+    
+    <!-- Right sensor -->
+    <circle cx="250" cy="125" r="8" fill="url(#sensorGradient)" filter="url(#glow)">
+      <animate attributeName="opacity" values="1;0.5;1" dur="2s" repeatCount="indefinite" begin="1s"/>
+    </circle>
+    <circle cx="250" cy="125" r="4" fill="#ffffff"/>
+    
+    <!-- Bottom sensor -->
+    <circle cx="200" cy="190" r="8" fill="url(#sensorGradient)" filter="url(#glow)">
+      <animate attributeName="opacity" values="1;0.5;1" dur="2s" repeatCount="indefinite" begin="1.5s"/>
+    </circle>
+    <circle cx="200" cy="190" r="4" fill="#ffffff"/>
+  </g>
+  
+  <!-- Connection lines between sensors -->
+  <g stroke="#22d3ee" stroke-width="2" opacity="0.6">
+    <line x1="200" y1="60" x2="150" y2="125"/>
+    <line x1="150" y1="125" x2="200" y2="190"/>
+    <line x1="200" y1="190" x2="250" y2="125"/>
+    <line x1="250" y1="125" x2="200" y2="60"/>
+  </g>
+  
+  <!-- Alert indicator (red pulsing circle) -->
+  <circle cx="320" cy="80" r="12" fill="url(#alertGradient)" filter="url(#glow)">
+    <animate attributeName="r" values="12;15;12" dur="1s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="1;0.7;1" dur="1s" repeatCount="indefinite"/>
+  </circle>
+  <text x="320" y="85" text-anchor="middle" fill="#ffffff" font-family="Arial" font-size="12" font-weight="bold">!</text>
+  
+  <!-- Title text -->
+  <text x="200" y="230" text-anchor="middle" fill="#22d3ee" font-family="Arial, sans-serif" font-size="16" font-weight="bold">
+    Elderly Fall Detection System
+  </text>
+  
+  <!-- IoT indicator -->
+  <g transform="translate(80, 80)">
+    <rect x="0" y="0" width="60" height="30" rx="5" fill="#1e293b" stroke="#22d3ee" stroke-width="2"/>
+    <text x="30" y="20" text-anchor="middle" fill="#22d3ee" font-family="Arial" font-size="10" font-weight="bold">ESP8266</text>
+  </g>
+  
+  <!-- SMS indicator -->
+  <g transform="translate(260, 80)">
+    <rect x="0" y="0" width="60" height="30" rx="5" fill="#1e293b" stroke="#22d3ee" stroke-width="2"/>
+    <text x="30" y="20" text-anchor="middle" fill="#22d3ee" font-family="Arial" font-size="10" font-weight="bold">SMS</text>
+  </g>
+</svg>
